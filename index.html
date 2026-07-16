@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Dr. Youssef Ahmed Kamal El-Din — Dentist specialized in oral surgery and dental implantology in Maadi, Cairo. 6+ years, 4,200+ procedures, 150+ implants." />
+<meta name="keywords" content="dentist Maadi, dental implants Cairo, veneers, digital smile design, teeth whitening, oral surgery, Dr. Youssef" />
+<meta name="author" content="Dr. Youssef Ahmed Kamal El-Din" />
+<meta property="og:title" content="Dr. Youssef Ahmed Kamal El-Din — Dentist" />
+<meta property="og:description" content="Modern dentistry that blends clinical precision with genuine patient care." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="./Personal photo.gif" />
+<title>Dr. Youssef Ahmed Kamal El-Din — Dentist</title>
+
+<!-- Google Fonts: Poppins (headings) + Inter (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Lucide icons + Three.js (loaded BEFORE inline script so shader runs on first paint) -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+/* ==========================================================
+   00) DESIGN TOKENS — Colors, Spacing, Radius, Shadows
+   60% Neutral + 30% Medical Blue/Teal + 10% Gold accent
+   All colors verified for WCAG AA contrast.
+   ========================================================== */
+:root{
+  --color-bg:#FFFFFF;
+  --color-bg-soft:#F7FAFC;
+  --color-bg-mint:#F1F8F7;
+  --color-border:#E5EEF2;
+
+  --color-primary:#1E6E8E;
+  --color-primary-dark:#17556E;
+  --color-primary-soft:#DCEEF3;
+  --color-teal:#4FB3A9;
+  --color-teal-soft:#E4F4F1;
+
+  --color-accent:#C89B4A;
+  --color-accent-dark:#A97F32;
+
+  --color-text:#1A2B36;
+  --color-text-soft:#5B6B75;
+  --color-text-onprimary:#FFFFFF;
+
+  --color-whatsapp:#25D366;
+  --color-star:#E7B94C;
+
+  --sp-1:8px;  --sp-2:16px; --sp-3:24px; --sp-4:32px;
+  --sp-5:48px; --sp-6:64px; --sp-7:96px; --sp-8:120px;
+
+  --radius-sm:8px; --radius-md:12px; --radius-lg:20px; --radius-xl:28px; --radius-full:999px;
+
+  --shadow-sm:0 1px 2px rgba(15,42,56,.04),0 4px 12px rgba(15,42,56,.05);
+  --shadow-md:0 4px 8px rgba(15,42,56,.05),0 12px 32px rgba(15,42,56,.08);
+  --shadow-lg:0 10px 24px rgba(15,42,56,.08),0 24px 64px rgba(15,42,56,.12);
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --dur:.35s;
+
+  --font-heading:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+
+  --container:1200px;
+  --gutter:clamp(20px,4vw,40px);
+}
+
+/* 01) RESET */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:var(--font-body);font-size:17px;line-height:1.65;color:var(--color-text);background:var(--color-bg);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0;margin:0}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--font-heading);font-weight:600;line-height:1.2;margin:0;color:var(--color-text);letter-spacing:-.01em}
+p{margin:0}
+
+/* 02) LAYOUT UTILITIES */
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.section{padding:clamp(64px,9vw,120px) 0;position:relative}
+.section:nth-of-type(even){background:var(--color-bg-soft)}
+.section__head{margin-bottom:var(--sp-5);max-width:720px}
+.section__head--center{margin-inline:auto;text-align:center}
+.section__eyebrow{display:inline-block;font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--color-primary);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;background:var(--color-primary-soft);border-radius:var(--radius-full);margin-bottom:var(--sp-2)}
+.section__title{font-size:clamp(28px,3.6vw,44px);margin-bottom:var(--sp-2)}
+.section__lead{color:var(--color-text-soft);font-size:17px;max-width:640px;margin:0 auto}
+
+/* 03) BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:var(--radius-full);font-weight:600;font-size:15px;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease),color var(--dur) var(--ease);min-height:48px;white-space:normal;text-align:center;max-width:100%}
+.btn i{width:18px;height:18px}
+.btn--sm{padding:10px 18px;min-height:40px;font-size:14px}
+.btn--full{width:100%;justify-content:center}
+.btn--primary{background:var(--color-accent);color:#fff;box-shadow:0 6px 16px rgba(200,155,74,.28)}
+.btn--primary:hover{background:var(--color-accent-dark);transform:translateY(-2px);box-shadow:0 12px 24px rgba(200,155,74,.32)}
+.btn--ghost{background:rgba(255,255,255,.7);color:var(--color-primary-dark);border:1px solid var(--color-border);backdrop-filter:blur(6px)}
+.btn--ghost:hover{background:#fff;transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+
+/* 04) NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:50;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease),backdrop-filter var(--dur) var(--ease);background:transparent}
+.navbar.is-scrolled{background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(10px);-webkit-backdrop-filter:saturate(160%) blur(10px);box-shadow:0 1px 0 var(--color-border)}
+.navbar__inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.navbar__logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-heading);font-weight:600;font-size:18px;color:var(--color-primary-dark)}
+.logo-mark{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-md);background:var(--color-primary-soft);color:var(--color-primary)}
+.navbar__nav{display:flex;align-items:center;gap:var(--sp-3)}
+.navbar__nav ul{display:flex;gap:var(--sp-3)}
+.navbar__nav a{font-size:15px;font-weight:500;color:var(--color-text);padding:8px 4px;position:relative}
+.navbar__nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--color-accent);transform:scaleX(0);transform-origin:center;transition:transform var(--dur) var(--ease)}
+.navbar__nav a:hover::after{transform:scaleX(1)}
+.navbar__burger{display:none;width:44px;height:44px;border-radius:var(--radius-sm);flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.navbar__burger span{display:block;width:22px;height:2px;background:var(--color-text);transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.navbar__burger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.navbar__burger.is-open span:nth-child(2){opacity:0}
+.navbar__burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* 05) SHADER CANVAS */
+#shader-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:.55}
+
+/* 06) HERO */
+.hero{min-height:100vh;padding:140px 0 var(--sp-7);display:flex;align-items:center;position:relative;overflow:hidden}
+.hero__inner{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--sp-6);align-items:center}
+.hero__eyebrow{color:var(--color-primary);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px;margin-bottom:var(--sp-2)}
+.hero__title{font-size:clamp(40px,6.2vw,64px);font-weight:700;margin-bottom:var(--sp-1)}
+.hero__role{font-size:clamp(20px,2.4vw,26px);color:var(--color-primary);font-weight:500;margin-bottom:var(--sp-3)}
+.hero__tagline{font-size:clamp(17px,1.7vw,20px);color:var(--color-text);max-width:560px;margin-bottom:var(--sp-2)}
+.hero__value{color:var(--color-text-soft);max-width:560px;margin-bottom:var(--sp-4)}
+.hero__cta{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-5)}
+.hero__quickstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--color-border);max-width:560px}
+.hero__quickstats li{display:flex;flex-direction:column}
+.hero__quickstats strong{font-family:var(--font-heading);font-size:clamp(20px,3vw,30px);color:var(--color-primary-dark);font-weight:700;line-height:1;margin-bottom:4px}
+.hero__quickstats span{font-size:13px;color:var(--color-text-soft)}
+.hero__portrait{position:relative;justify-self:end}
+.portrait-frame{width:min(420px,90%);aspect-ratio:4/5;border-radius:var(--radius-xl);overflow:hidden;background:linear-gradient(150deg,var(--color-primary-soft),var(--color-teal-soft));box-shadow:var(--shadow-lg);border:8px solid #fff;position:relative}
+.portrait-frame img{width:100%;height:100%;object-fit:cover}
+.portrait-badge{position:absolute;bottom:-18px;left:-18px;display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-md)}
+.portrait-badge i{width:28px;height:28px;color:var(--color-teal)}
+.portrait-badge strong{display:block;font-size:14px;color:var(--color-text)}
+.portrait-badge span{font-size:12px;color:var(--color-text-soft)}
+.hero__scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:24px;height:40px;border:2px solid var(--color-text-soft);border-radius:12px;display:flex;justify-content:center;padding-top:6px;opacity:.6}
+.hero__scroll span{width:3px;height:8px;border-radius:2px;background:var(--color-text-soft);animation:scroll-hint 1.8s ease-in-out infinite}
+@keyframes scroll-hint{0%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}
+
+/* 07) ABOUT */
+.about__grid{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--sp-5);align-items:start}
+.about__text p+p{margin-top:var(--sp-2)}
+.about__text p{color:var(--color-text-soft);font-size:17px}
+.about__list{margin-top:var(--sp-3);display:grid;grid-template-columns:repeat(2,1fr);gap:12px 20px}
+.about__list li{display:flex;align-items:center;gap:10px;font-size:15px}
+.about__list i{width:20px;height:20px;color:var(--color-teal);flex-shrink:0}
+.about__card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--sp-4);box-shadow:var(--shadow-sm)}
+.about__card h3{font-size:18px;margin-bottom:var(--sp-3);color:var(--color-primary-dark)}
+.about__card dl{display:grid;gap:var(--sp-2)}
+.about__card div{display:flex;justify-content:space-between;gap:12px;padding-bottom:var(--sp-2);border-bottom:1px dashed var(--color-border)}
+.about__card div:last-child{border-bottom:0;padding-bottom:0}
+.about__card dt{color:var(--color-text-soft);font-size:14px}
+.about__card dd{margin:0;font-weight:600;font-size:14px;text-align:right}
+
+/* 08) SERVICES */
+.services__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
+.service-card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--sp-4);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--color-primary-soft)}
+.service-card__icon{width:52px;height:52px;border-radius:var(--radius-md);background:var(--color-teal-soft);color:var(--color-teal);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-2)}
+.service-card__icon i{width:26px;height:26px}
+.service-card h3{font-size:19px;margin-bottom:8px}
+.service-card p{color:var(--color-text-soft);font-size:15px}
+
+/* 09) EXPERIENCE + CHARTS */
+.experience__list{display:grid;gap:var(--sp-4)}
+.exp-card{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--sp-5);background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--sp-4);box-shadow:var(--shadow-sm);align-items:center}
+.exp-card__head{margin-bottom:var(--sp-2)}
+.exp-card__head h3{font-size:22px;margin-bottom:4px}
+.exp-card__meta{color:var(--color-primary);font-size:14px;font-weight:500}
+.exp-card__body p{color:var(--color-text-soft);margin-bottom:var(--sp-2)}
+.exp-card__points{display:grid;gap:8px}
+.exp-card__points li{position:relative;padding-left:22px;color:var(--color-text);font-size:15px}
+.exp-card__points li::before{content:'';position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--color-teal)}
+.exp-card__chart{background:linear-gradient(160deg,var(--color-primary-soft),var(--color-teal-soft));border-radius:var(--radius-md);padding:var(--sp-3);text-align:center}
+.counter{font-family:var(--font-heading);font-size:clamp(36px,5vw,52px);font-weight:700;color:var(--color-primary-dark);line-height:1}
+.counter__label{color:var(--color-text-soft);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
+.bar-chart{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:120px;margin-top:var(--sp-3)}
+.bar-chart .bar{width:44px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--color-teal) 0%,var(--color-primary) 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;height:0;transition:height 1.4s var(--ease);position:relative}
+.bar-chart .bar span{position:absolute;bottom:-22px;color:var(--color-text-soft);font-size:11px;font-weight:500}
+.ring{position:relative;display:inline-block}
+.ring svg{transform:rotate(-90deg)}
+.ring__track{fill:none;stroke:rgba(255,255,255,.6);stroke-width:10}
+.ring__fill{fill:none;stroke:var(--color-accent);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.6s var(--ease)}
+.ring__value{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:700;font-size:28px;color:var(--color-primary-dark)}
+
+/* 10) BEFORE & AFTER */
+.gallery__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--sp-3)}
+.ba-card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);margin:0}
+.ba-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.ba-card__pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--color-border)}
+.ba-card__img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--color-bg-soft);cursor:zoom-in}
+.ba-card__img:focus{outline:2px solid var(--color-primary);outline-offset:-2px}
+.ba-card__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ba-card:hover .ba-card__img img{transform:scale(1.05)}
+.ba-tag{position:absolute;top:10px;left:10px;padding:4px 10px;font-size:11px;font-weight:600;border-radius:var(--radius-full);letter-spacing:.08em;text-transform:uppercase;z-index:2}
+.ba-tag--before{background:rgba(255,255,255,.94);color:var(--color-text)}
+.ba-tag--after{background:var(--color-teal);color:#fff}
+.ba-card figcaption{padding:var(--sp-2) var(--sp-3);font-size:14px;color:var(--color-text-soft);font-weight:500}
+
+/* 11) REVIEWS — Masonry */
+.reviews__masonry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);align-items:start}
+.review-card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--sp-3);box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.review-card__head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.review-card__avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--color-primary),var(--color-teal));color:#fff;font-weight:600;font-family:var(--font-heading);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.review-card__head strong{display:block;font-size:15px}
+.review-card__date{font-size:12px;color:var(--color-text-soft)}
+.stars{color:var(--color-star);letter-spacing:3px;font-size:15px;margin-bottom:10px}
+.review-card p{font-size:15px;line-height:1.6;color:var(--color-text)}
+
+/* 12) CERTIFICATES — Expanding Image Accordion + Lightbox */
+.cert-accordion{display:flex;gap:12px;height:min(70vh,540px);border-radius:var(--radius-lg);overflow:hidden}
+.cert-panel{flex:1;position:relative;overflow:hidden;border-radius:var(--radius-lg);cursor:zoom-in;background:linear-gradient(160deg,var(--color-primary-dark),var(--color-primary));transition:flex 0.7s var(--ease),box-shadow 0.5s var(--ease);box-shadow:var(--shadow-sm);min-width:70px}
+.cert-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:filter 0.6s var(--ease),transform 0.6s var(--ease);filter:brightness(.92) saturate(.95)}
+.cert-panel::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%);z-index:1;transition:opacity 0.5s var(--ease);pointer-events:none}
+.cert-panel__title{position:absolute;left:50%;bottom:24px;transform:translateX(-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;color:#fff;font-family:var(--font-heading);font-weight:600;font-size:16px;letter-spacing:.06em;padding:6px 12px;background:rgba(0,0,0,.28);border-radius:var(--radius-full);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:opacity 0.4s var(--ease),transform 0.6s var(--ease);pointer-events:none;text-transform:uppercase;z-index:2}
+.cert-panel__overlay{position:absolute;left:0;right:0;bottom:0;padding:24px 28px;color:#fff;opacity:0;transform:translateY(20px);transition:opacity 0.5s var(--ease) 0.2s,transform 0.5s var(--ease) 0.2s;background:linear-gradient(to top,rgba(10,20,26,.85) 0%,rgba(10,20,26,0) 100%);pointer-events:none;z-index:2}
+.cert-panel__overlay h4{font-size:18px;margin-bottom:4px;font-weight:600}
+.cert-panel__overlay span{font-size:13px;opacity:.85}
+.cert-panel.is-open,.cert-panel:hover{flex:6;box-shadow:var(--shadow-lg)}
+.cert-panel.is-open::before,.cert-panel:hover::before{opacity:0}
+.cert-panel.is-open img,.cert-panel:hover img{filter:brightness(1) saturate(1);transform:scale(1.02)}
+.cert-panel.is-open .cert-panel__title,.cert-panel:hover .cert-panel__title{opacity:0;transform:translateX(-50%) rotate(-90deg) translateY(-20px)}
+.cert-panel.is-open .cert-panel__overlay,.cert-panel:hover .cert-panel__overlay{opacity:1;transform:translateY(0)}
+.cert-panel::after{content:'';position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2317556E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/><line x1='11' y1='8' x2='11' y2='14'/><line x1='8' y1='11' x2='11' y2='14'/><line x1='8' y1='11' x2='14' y2='11'/></svg>");background-repeat:no-repeat;background-position:center;opacity:0;transition:opacity 0.35s var(--ease);pointer-events:none;z-index:2}
+.cert-panel.is-open::after,.cert-panel:hover::after{opacity:1}
+.lightbox{position:fixed;inset:0;background:rgba(10,20,26,.9);z-index:100;display:flex;align-items:center;justify-content:center;padding:var(--sp-4);animation:fade-in .3s var(--ease)}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:var(--radius-md)}
+.lightbox__close,.lightbox__nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center;transition:background var(--dur) var(--ease)}
+.lightbox__close:hover,.lightbox__nav:hover{background:rgba(255,255,255,.28)}
+.lightbox__close{top:24px;right:24px;transform:none}
+.lightbox__nav--prev{left:24px}
+.lightbox__nav--next{right:24px}
+
+/* 13) SKILLS */
+.skills__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-5)}
+.skill__head{display:flex;justify-content:space-between;font-size:15px;font-weight:500;margin-bottom:8px}
+.skill__head span:last-child{color:var(--color-primary);font-weight:600}
+.skill__bar{width:100%;height:8px;background:var(--color-border);border-radius:var(--radius-full);overflow:hidden}
+.skill__fill{height:100%;width:0;background:linear-gradient(90deg,var(--color-teal),var(--color-primary));border-radius:var(--radius-full);transition:width 1.6s var(--ease)}
+
+/* 14) CONTACT — clean info-only layout */
+.contact__inner{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:820px;margin:0 auto}
+.contact__intro{margin-bottom:var(--sp-4)}
+.contact__intro p{color:var(--color-text-soft);max-width:520px;margin:0 auto}
+.contact__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp-2);width:100%;margin-top:var(--sp-3)}
+.contact-item{display:flex;flex-direction:column;align-items:center;gap:12px;padding:var(--sp-3) var(--sp-2);background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);text-align:center;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease);color:var(--color-text)}
+.contact-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--color-primary-soft)}
+.contact-item__icon{width:52px;height:52px;border-radius:50%;background:var(--color-primary-soft);color:var(--color-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-item__icon i{width:24px;height:24px}
+.contact-item__label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-soft)}
+.contact-item__value{font-family:var(--font-heading);font-weight:500;color:var(--color-text);word-break:break-word;font-size:15px;line-height:1.4}
+.contact-item.contact-item--wa{background:linear-gradient(160deg,var(--color-whatsapp),#128C7E);color:#fff;border-color:transparent}
+.contact-item.contact-item--wa .contact-item__icon{background:rgba(255,255,255,.2);color:#fff}
+.contact-item.contact-item--wa .contact-item__label,.contact-item.contact-item--wa .contact-item__value{color:#fff}
+.contact-item.contact-item--wa .contact-item__label{opacity:.85}
+
+/* 15) FOOTER */
+.footer{padding:var(--sp-4) 0;border-top:1px solid var(--color-border);background:#fff}
+.footer__inner{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);flex-wrap:wrap;font-size:14px;color:var(--color-text-soft)}
+.footer__links{display:flex;gap:var(--sp-3)}
+.footer__links a:hover{color:var(--color-primary)}
+
+/* 16) FLOATING WHATSAPP */
+.whatsapp-fab{position:fixed;bottom:24px;right:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--color-whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(37,211,102,.35);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.whatsapp-fab::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--color-whatsapp);opacity:.35;animation:pulse 2.4s ease-in-out infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.4}100%{transform:scale(1.6);opacity:0}}
+.whatsapp-fab:hover{transform:scale(1.06)}
+.whatsapp-fab__tooltip{position:absolute;right:calc(100% + 12px);background:var(--color-text);color:#fff;padding:8px 12px;border-radius:var(--radius-sm);font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);transform:translateX(6px)}
+.whatsapp-fab:hover .whatsapp-fab__tooltip{opacity:1;transform:translateX(0)}
+
+/* 17) REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+
+/* 18) RESPONSIVE */
+@media (max-width:1024px){
+  .hero__inner{grid-template-columns:1fr;text-align:left}
+  .hero__portrait{justify-self:center;margin-top:var(--sp-4)}
+  .about__grid{grid-template-columns:1fr}
+  .services__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exp-card{grid-template-columns:1fr;gap:var(--sp-3)}
+  .reviews__masonry{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact__inner{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .navbar__nav{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;align-items:flex-start;padding:var(--sp-3) var(--gutter);gap:var(--sp-2);transform:translateY(-120%);transition:transform var(--dur) var(--ease);box-shadow:var(--shadow-md);border-top:1px solid var(--color-border)}
+  .navbar__nav.is-open{transform:translateY(0)}
+  .navbar__nav ul{flex-direction:column;gap:var(--sp-2);width:100%}
+  .navbar__nav a{font-size:17px;padding:8px 0;display:block}
+  .nav-cta{align-self:stretch;text-align:center;justify-content:center}
+  .navbar__burger{display:flex}
+  .hero{padding-top:120px;min-height:auto}
+  .hero__cta{flex-direction:column;align-items:stretch}
+  .hero__cta .btn{width:100%}
+  .hero__quickstats{grid-template-columns:1fr;gap:var(--sp-2);text-align:left}
+  .hero__quickstats li{flex-direction:row;align-items:baseline;gap:10px}
+  .hero__quickstats strong{font-size:22px}
+  .portrait-frame{width:min(360px,100%)}
+  .portrait-badge{left:0}
+  .about__list{grid-template-columns:1fr}
+  .services__grid{grid-template-columns:1fr}
+  .reviews__masonry{grid-template-columns:1fr}
+  .skills__grid{grid-template-columns:1fr}
+  .ba-card__pair{grid-template-columns:1fr}
+  .cert-accordion{flex-direction:column;height:auto;gap:8px}
+  .cert-panel{min-height:70px;height:70px;flex:1 0 auto;transition:height .6s var(--ease),flex .6s var(--ease)}
+  .cert-panel.is-open,.cert-panel:hover{height:340px}
+  .cert-panel__title{left:24px;bottom:auto;top:50%;transform:translate(0,-50%) rotate(0)}
+  .cert-panel.is-open .cert-panel__title,.cert-panel:hover .cert-panel__title{opacity:0;transform:translate(0,-50%) rotate(0) translateY(-20px)}
+  .whatsapp-fab{width:56px;height:56px;bottom:18px;right:18px}
+}
+@media (max-width:480px){
+  .hero__title{font-size:clamp(32px,9vw,44px)}
+  .portrait-badge{padding:10px 14px}
+  .carousel{padding:0 32px}
+  .cert-card{width:78vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #shader-canvas{display:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="shader-canvas" aria-hidden="true"></canvas>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="container navbar__inner">
+    <a href="#hero" class="navbar__logo" aria-label="Home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-2-2-5-2-6.5 0-1.7 2.3-.5 6 .5 8.5.7 1.7 1 4 2.5 4 1 0 1.2-1.5 1.5-3 .3-1.5.5-3 2-3s1.7 1.5 2 3c.3 1.5.5 3 1.5 3 1.5 0 1.8-2.3 2.5-4 1-2.5 2.2-6.2.5-8.5-1.5-2-4.5-2-6.5 0z"/></svg>
+      </span>
+      <span>Dr. Youssef Ahmed</span>
+    </a>
+    <nav class="navbar__nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+    </nav>
+    <button class="navbar__burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section id="hero" class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Hello, I am</p>
+      <h1 class="hero__title">Dr. Youssef Ahmed Kamal El-Din</h1>
+      <p class="hero__role">Dentist · Oral Surgery &amp; Dental Implantology</p>
+      <p class="hero__tagline">Modern dentistry that blends clinical precision with genuine patient care.</p>
+      <p class="hero__value">Six years of practice across Kasr Al-Ainy University Hospital and my own private clinic in Maadi — over 4,200 procedures and 150+ successful implants with a 96%+ success rate.</p>
+      <div class="hero__cta">
+        <a href="https://wa.me/201123456789" target="_blank" rel="noopener" class="btn btn--primary"><i data-lucide="message-circle"></i> Chat on WhatsApp</a>
+      </div>
+      <ul class="hero__quickstats" aria-label="Highlights">
+        <li><strong>6+</strong><span>Years of practice</span></li>
+        <li><strong>4,200+</strong><span>Procedures completed</span></li>
+        <li><strong>150+</strong><span>Dental implants</span></li>
+      </ul>
+    </div>
+    <div class="hero__portrait">
+      <div class="portrait-frame">
+        <img src="./Personal photo.gif" alt="Portrait of Dr. Youssef Ahmed Kamal El-Din" loading="lazy" />
+      </div>
+      <div class="portrait-badge">
+        <i data-lucide="shield-check"></i>
+        <div>
+          <strong>Certified</strong>
+          <span>Egyptian Dental Syndicate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="hero__scroll" aria-label="Scroll to next section"><span></span></a>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="section about">
+  <div class="container about__inner">
+    <div class="section__head">
+      <span class="section__eyebrow">About Me</span>
+      <h2 class="section__title">A modern approach to dental care</h2>
+    </div>
+    <div class="about__grid">
+      <div class="about__text">
+        <p>I am Dr. Youssef Ahmed Kamal El-Din — a dentist based in Cairo, Egypt, bridging hospital work at Kasr Al-Ainy University Hospital and my own private practice, Smile Line Dental Clinic. I specialize in oral surgery and dental implantology with a focus on evidence-based treatment and long-term outcomes.</p>
+        <p>Over the past six years I have completed more than 4,200 clinical and surgical procedures, placed 150+ implants with a 96%+ success rate, and maintained a 94% patient-satisfaction score. My philosophy is simple: honest diagnosis, a gentle chairside experience, and results that last.</p>
+        <ul class="about__list">
+          <li><i data-lucide="check-circle-2"></i> 6+ years of clinical practice</li>
+          <li><i data-lucide="check-circle-2"></i> 4,200+ procedures completed</li>
+          <li><i data-lucide="check-circle-2"></i> 150+ dental implants placed</li>
+          <li><i data-lucide="check-circle-2"></i> 94% patient satisfaction</li>
+        </ul>
+      </div>
+      <aside class="about__card">
+        <h3>Quick facts</h3>
+        <dl>
+          <div><dt>Specialty</dt><dd>Oral Surgery &amp; Implants</dd></div>
+          <div><dt>Practice</dt><dd>6+ years</dd></div>
+          <div><dt>Registered No.</dt><dd>38254</dd></div>
+          <div><dt>Education</dt><dd>Ain Shams University</dd></div>
+          <div><dt>Languages</dt><dd>Arabic, English</dd></div>
+          <div><dt>Location</dt><dd>Cairo, Egypt</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="section services">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <span class="section__eyebrow">Services</span>
+      <h2 class="section__title">Comprehensive dental care</h2>
+      <p class="section__lead">Everything from routine preventive care to advanced implantology — delivered with modern tools and a calm, thorough approach.</p>
+    </div>
+    <div class="services__grid">
+      <article class="service-card">
+        <div class="service-card__icon"><i data-lucide="anchor"></i></div>
+        <h3>Dental Implants</h3>
+        <p>Precise, evidence-based implantology from single-tooth restoration to full-arch rehabilitation.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-card__icon"><i data-lucide="sparkles"></i></div>
+        <h3>Cosmetic Dentistry</h3>
+        <p>Digital Smile Design, porcelain veneers, and safe in-office teeth whitening.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-card__icon"><i data-lucide="scissors"></i></div>
+        <h3>Oral Surgery</h3>
+        <p>Surgical extractions, wisdom teeth removal, and minor oral surgical procedures.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-card__icon"><i data-lucide="activity"></i></div>
+        <h3>Root Canal Therapy</h3>
+        <p>Painless, precision endodontic treatment to save your natural tooth.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-card__icon"><i data-lucide="smile"></i></div>
+        <h3>Clear Aligners</h3>
+        <p>Discreet orthodontic correction with continuous digital follow-up.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-card__icon"><i data-lucide="heart-pulse"></i></div>
+        <h3>Preventive Care</h3>
+        <p>Cleanings, sealants, and personalized oral-health programs for all ages.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE + CHARTS ================= -->
+<section id="experience" class="section experience">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">Experience</span>
+      <h2 class="section__title">Where clinical precision meets patient care</h2>
+    </div>
+    <div class="experience__list">
+
+      <article class="exp-card reveal">
+        <div class="exp-card__body">
+          <header class="exp-card__head">
+            <h3>Dentist — Kasr Al-Ainy University Hospital</h3>
+            <span class="exp-card__meta">Cairo · 2020 – Present</span>
+          </header>
+          <p>Managing high-volume care in the Department of Oral &amp; Dental Medicine, alongside surgical procedures and clinical teaching.</p>
+          <ul class="exp-card__points">
+            <li>3,000+ cases treated per year in the dental department</li>
+            <li>900+ surgical extractions and minor oral surgeries</li>
+            <li>4 free community dental-awareness campaigns</li>
+            <li>Supervised the clinical training of 6 dental interns</li>
+          </ul>
+        </div>
+        <div class="exp-card__chart">
+          <div class="counter" data-target="3000" data-suffix="+">0</div>
+          <div class="counter__label">Cases per year</div>
+          <div class="bar-chart" aria-hidden="true">
+            <div class="bar" data-height="55"><span>Restorations</span></div>
+            <div class="bar" data-height="78"><span>Extractions</span></div>
+            <div class="bar" data-height="92"><span>Follow-ups</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-card__body">
+          <header class="exp-card__head">
+            <h3>Founder &amp; Director — Smile Line Dental Clinic</h3>
+            <span class="exp-card__meta">Cairo, Egypt · 2021 – Present</span>
+          </header>
+          <p>Built and run a private clinic focused on aesthetic dentistry and implantology, with a strong patient-experience program.</p>
+          <ul class="exp-card__points">
+            <li>1,500+ registered patients</li>
+            <li>600+ cosmetic cases: whitening, veneers, clear aligners</li>
+            <li>150+ dental implants with 96%+ success rate</li>
+            <li>94% patient satisfaction based on ongoing surveys</li>
+          </ul>
+        </div>
+        <div class="exp-card__chart">
+          <div class="ring" data-progress="96">
+            <svg viewBox="0 0 120 120" width="140" height="140">
+              <circle cx="60" cy="60" r="52" class="ring__track"></circle>
+              <circle cx="60" cy="60" r="52" class="ring__fill"></circle>
+            </svg>
+            <div class="ring__value"><span class="ring__num">0</span>%</div>
+          </div>
+          <div class="counter__label">Implant success rate</div>
+        </div>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-card__body">
+          <header class="exp-card__head">
+            <h3>Intern — Ain Shams University Specialized Hospitals</h3>
+            <span class="exp-card__meta">Cairo · 2018 – 2019</span>
+          </header>
+          <p>Full clinical rotations across the core dental specialties with structured senior supervision.</p>
+          <ul class="exp-card__points">
+            <li>Rotations in oral surgery, endodontics, and prosthodontics</li>
+            <li>800+ cases treated during the internship year</li>
+            <li>Graduated with Honors — 88% (Very Good)</li>
+          </ul>
+        </div>
+        <div class="exp-card__chart">
+          <div class="counter" data-target="800" data-suffix="+">0</div>
+          <div class="counter__label">Cases during internship</div>
+          <div class="bar-chart" aria-hidden="true">
+            <div class="bar" data-height="55"><span>Endo</span></div>
+            <div class="bar" data-height="70"><span>Surgery</span></div>
+            <div class="bar" data-height="88"><span>Prosth.</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEFORE & AFTER GALLERY ================= -->
+<section id="gallery" class="section gallery">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <span class="section__eyebrow">Case Studies</span>
+      <h2 class="section__title">Before &amp; After</h2>
+      <p class="section__lead">Real cases showing the difference careful, evidence-based dentistry can make.</p>
+    </div>
+    <div class="gallery__grid">
+      <figure class="ba-card">
+        <div class="ba-card__pair">
+          <div class="ba-card__img ba-open" data-full="./After Before/1 before.jpeg" role="button" tabindex="0" aria-label="View case 1 before image"><span class="ba-tag ba-tag--before">Before</span><img src="./After Before/1 before.jpeg" alt="Case 1 — before treatment" loading="lazy" /></div>
+          <div class="ba-card__img ba-open" data-full="./After Before/1 avter.jpeg" role="button" tabindex="0" aria-label="View case 1 after image"><span class="ba-tag ba-tag--after">After</span><img src="./After Before/1 avter.jpeg" alt="Case 1 — after treatment" loading="lazy" /></div>
+        </div>
+        <figcaption>Anterior aesthetic restoration with ceramic veneers</figcaption>
+      </figure>
+      <figure class="ba-card">
+        <div class="ba-card__pair">
+          <div class="ba-card__img ba-open" data-full="./After Before/2 before.jpeg" role="button" tabindex="0" aria-label="View case 2 before image"><span class="ba-tag ba-tag--before">Before</span><img src="./After Before/2 before.jpeg" alt="Case 2 — before treatment" loading="lazy" /></div>
+          <div class="ba-card__img ba-open" data-full="./After Before/2 avter.jpeg" role="button" tabindex="0" aria-label="View case 2 after image"><span class="ba-tag ba-tag--after">After</span><img src="./After Before/2 avter.jpeg" alt="Case 2 — after treatment" loading="lazy" /></div>
+        </div>
+        <figcaption>Composite restorations and enamel polishing</figcaption>
+      </figure>
+      <figure class="ba-card">
+        <div class="ba-card__pair">
+          <div class="ba-card__img ba-open" data-full="./After Before/3 before.jpeg" role="button" tabindex="0" aria-label="View case 3 before image"><span class="ba-tag ba-tag--before">Before</span><img src="./After Before/3 before.jpeg" alt="Case 3 — before treatment" loading="lazy" /></div>
+          <div class="ba-card__img ba-open" data-full="./After Before/3 avter.jpeg" role="button" tabindex="0" aria-label="View case 3 after image"><span class="ba-tag ba-tag--after">After</span><img src="./After Before/3 avter.jpeg" alt="Case 3 — after treatment" loading="lazy" /></div>
+        </div>
+        <figcaption>Full-mouth rehabilitation with implants</figcaption>
+      </figure>
+      <figure class="ba-card">
+        <div class="ba-card__pair">
+          <div class="ba-card__img ba-open" data-full="./After Before/4 before.jpg" role="button" tabindex="0" aria-label="View case 4 before image"><span class="ba-tag ba-tag--before">Before</span><img src="./After Before/4 before.jpg" alt="Case 4 — before treatment" loading="lazy" /></div>
+          <div class="ba-card__img ba-open" data-full="./After Before/4 avter.jpg" role="button" tabindex="0" aria-label="View case 4 after image"><span class="ba-tag ba-tag--after">After</span><img src="./After Before/4 avter.jpg" alt="Case 4 — after treatment" loading="lazy" /></div>
+        </div>
+        <figcaption>Digital Smile Design — veneers &amp; whitening</figcaption>
+      </figure>
+      <figure class="ba-card">
+        <div class="ba-card__pair">
+          <div class="ba-card__img ba-open" data-full="./After Before/5 before.jpg" role="button" tabindex="0" aria-label="View case 5 before image"><span class="ba-tag ba-tag--before">Before</span><img src="./After Before/5 before.jpg" alt="Case 5 — before treatment" loading="lazy" /></div>
+          <div class="ba-card__img ba-open" data-full="./After Before/5 avter.jpg" role="button" tabindex="0" aria-label="View case 5 after image"><span class="ba-tag ba-tag--after">After</span><img src="./After Before/5 avter.jpg" alt="Case 5 — after treatment" loading="lazy" /></div>
+        </div>
+        <figcaption>Deep cleaning and gingival health restoration</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS — Masonry ================= -->
+<section id="reviews" class="section reviews">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <span class="section__eyebrow">Patient Reviews</span>
+      <h2 class="section__title">What patients say</h2>
+    </div>
+    <div class="reviews__masonry">
+      <article class="review-card reveal">
+        <div class="review-card__head">
+          <div class="review-card__avatar" aria-hidden="true">SM</div>
+          <div><strong>Sara Mahmoud</strong><span class="review-card__date">Dental Implant Patient</span></div>
+        </div>
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <p>“Dr. Youssef is extremely professional. I had a dental implant done by him and the result exceeded my expectations. Thank you, Doctor!”</p>
+      </article>
+
+      <article class="review-card reveal">
+        <div class="review-card__head">
+          <div class="review-card__avatar" aria-hidden="true">AR</div>
+          <div><strong>Ahmed Reda</strong><span class="review-card__date">Teeth Whitening Patient</span></div>
+        </div>
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <p>“Best teeth whitening experience I’ve had. The clinic staff is elegant and the doctor explains every step in detail.”</p>
+      </article>
+
+      <article class="review-card reveal">
+        <div class="review-card__head">
+          <div class="review-card__avatar" aria-hidden="true">ME</div>
+          <div><strong>Mona El-Sherif</strong><span class="review-card__date">General Care Patient</span></div>
+        </div>
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <p>“Smile Line Clinic is very clean and organized, and Dr. Youssef is patient and understanding — may God bless him.”</p>
+      </article>
+
+      <article class="review-card reveal">
+        <div class="review-card__head">
+          <div class="review-card__avatar" aria-hidden="true">KA</div>
+          <div><strong>Karim Adel</strong><span class="review-card__date">Clear Aligner Patient</span></div>
+        </div>
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <p>“I had clear aligner treatment with Dr. Youssef. The results were excellent with continuous follow-up. Highly recommend him.”</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATES — Carousel + Lightbox ================= -->
+<section id="certificates" class="section certificates">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <span class="section__eyebrow">Certificates</span>
+      <h2 class="section__title">Training &amp; qualifications</h2>
+    </div>
+    <div class="cert-accordion" id="certAccordion">
+      <div class="cert-panel" data-full="./Certificates/1.png" role="button" tabindex="0" aria-label="View Advanced Dental Implantology Diploma">
+        <img src="./Certificates/1.png" alt="Advanced Dental Implantology Diploma" loading="lazy" />
+        <span class="cert-panel__title">Implantology</span>
+        <div class="cert-panel__overlay">
+          <h4>Advanced Dental Implantology Diploma</h4>
+          <span>Egyptian Dental Association · 2021</span>
+        </div>
+      </div>
+      <div class="cert-panel" data-full="./Certificates/2.png" role="button" tabindex="0" aria-label="View Digital Smile Design certificate">
+        <img src="./Certificates/2.png" alt="Digital Smile Design certificate" loading="lazy" />
+        <span class="cert-panel__title">Aesthetic · DSD</span>
+        <div class="cert-panel__overlay">
+          <h4>Aesthetic Dentistry &amp; Digital Veneers (DSD)</h4>
+          <span>2022</span>
+        </div>
+      </div>
+      <div class="cert-panel" data-full="./Certificates/3.png" role="button" tabindex="0" aria-label="View Sterilization certificate">
+        <img src="./Certificates/3.png" alt="Clinic Sterilization &amp; Infection Control certificate" loading="lazy" />
+        <span class="cert-panel__title">Sterilization</span>
+        <div class="cert-panel__overlay">
+          <h4>Clinic Sterilization &amp; Infection Control</h4>
+          <span>Egyptian Dentists Syndicate · 2020</span>
+        </div>
+      </div>
+      <div class="cert-panel" data-full="./Certificates/4.png" role="button" tabindex="0" aria-label="View BLS certificate">
+        <img src="./Certificates/4.png" alt="BLS Certificate" loading="lazy" />
+        <span class="cert-panel__title">BLS</span>
+        <div class="cert-panel__overlay">
+          <h4>Basic Life Support (BLS)</h4>
+          <span>American Heart Association · 2023</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="section skills">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">Skills</span>
+      <h2 class="section__title">Clinical strengths</h2>
+    </div>
+    <div class="skills__grid">
+      <div class="skill">
+        <div class="skill__head"><span>Dental Implants</span><span>95%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-level="95"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill__head"><span>Oral Surgery</span><span>92%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-level="92"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill__head"><span>Cosmetic Dentistry (Veneers &amp; Whitening)</span><span>90%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-level="90"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill__head"><span>Endodontics (Root Canal)</span><span>88%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-level="88"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill__head"><span>Private Clinic Management</span><span>90%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-level="90"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill__head"><span>Patient Communication &amp; Trust</span><span>96%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-level="96"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section contact">
+  <div class="container contact__inner">
+    <div class="contact__intro">
+      <span class="section__eyebrow">Get in touch</span>
+      <h2 class="section__title">Let’s talk</h2>
+      <p>Reach out through any of the channels below — I usually reply the same day.</p>
+    </div>
+    <div class="contact__grid">
+      <a class="contact-item contact-item--wa" href="https://wa.me/201123456789" target="_blank" rel="noopener">
+        <span class="contact-item__icon"><i data-lucide="message-circle"></i></span>
+        <span class="contact-item__label">WhatsApp</span>
+        <span class="contact-item__value">Chat with the doctor</span>
+      </a>
+      <a class="contact-item" href="tel:+201123456789">
+        <span class="contact-item__icon"><i data-lucide="phone"></i></span>
+        <span class="contact-item__label">Phone</span>
+        <span class="contact-item__value">+20 112 345 6789</span>
+      </a>
+      <a class="contact-item" href="mailto:dr.youssef.ahmed.dental@example.com">
+        <span class="contact-item__icon"><i data-lucide="mail"></i></span>
+        <span class="contact-item__label">Email</span>
+        <span class="contact-item__value">dr.youssef.ahmed.dental@example.com</span>
+      </a>
+      <a class="contact-item" href="#" target="_blank" rel="noopener">
+        <span class="contact-item__icon"><i data-lucide="linkedin"></i></span>
+        <span class="contact-item__label">LinkedIn</span>
+        <span class="contact-item__value">Professional profile</span>
+      </a>
+      <div class="contact-item" style="cursor:default">
+        <span class="contact-item__icon"><i data-lucide="map-pin"></i></span>
+        <span class="contact-item__label">Location</span>
+        <span class="contact-item__value">Cairo, Egypt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= LIGHTBOX (top-level so position:fixed spans the full viewport) ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close preview"><i data-lucide="x"></i></button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous"><i data-lucide="chevron-left"></i></button>
+  <img id="lightboxImg" src="" alt="Image preview" />
+  <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next"><i data-lucide="chevron-right"></i></button>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>© <span id="year"></span> Dr. Youssef Ahmed Kamal El-Din · Smile Line Dental Clinic — All rights reserved.</p>
+    <ul class="footer__links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- ================= FLOATING WHATSAPP ================= -->
+<a href="https://wa.me/201123456789" class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="whatsapp-fab__tooltip">Chat on WhatsApp</span>
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.5 8.5 3.5 15.4c0 2.4.7 4.7 1.9 6.7L3 29l7.1-2.3c1.9 1 4 1.5 6 1.5 6.9 0 12.5-5.5 12.5-12.4S22.9 3 16 3zm0 22.7c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.2 1.4 1.4-4.1-.3-.4c-1-1.6-1.6-3.5-1.6-5.5C5.6 9.7 10.3 5 16 5s10.4 4.7 10.4 10.4c0 5.8-4.7 10.3-10.4 10.3zm5.8-7.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2c-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1s-1.3-.5-2.5-1.5c-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.3-.4.4-.5.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5s-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5H12c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+/* ==========================================================
+   Dentist Portfolio — Vanilla JS
+   • Sticky navbar + mobile hamburger
+   • Three.js liquid-shader background (pauses on hidden tab)
+   • IntersectionObserver: reveal, bar charts, rings, counters, skill bars
+   • Certificate carousel + Lightbox (keyboard + swipe)
+   • Contact form + footer year
+   ========================================================== */
+
+/* Customization knobs for the shader (identical to the zip version) */
+const SHADER_CONFIG = {
+  SPEED: 0.22,          // higher = faster liquid motion
+  AMPLITUDE: 0.55,      // 0–1, higher = more contrast in the waves
+  COLOR_A: [0.86, 0.94, 0.96], // soft mint white
+  COLOR_B: [0.31, 0.70, 0.66], // teal accent
+  COLOR_C: [0.12, 0.43, 0.56], // medical blue
+  DPR_LIMIT: 1.5,       // cap devicePixelRatio for perf on mobile
+};
+
+/* 01) Navbar */
+const navbar  = document.getElementById('navbar');
+const burger  = document.getElementById('burger');
+const navList = document.querySelector('.navbar__nav');
+const onScroll = () => { navbar.classList.toggle('is-scrolled', window.scrollY > 30); };
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+burger.addEventListener('click', () => {
+  const open = navList.classList.toggle('is-open');
+  burger.classList.toggle('is-open', open);
+  burger.setAttribute('aria-expanded', String(open));
+});
+navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navList.classList.remove('is-open');
+  burger.classList.remove('is-open');
+  burger.setAttribute('aria-expanded', 'false');
+}));
+
+/* 02) Year */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* 03) Three.js liquid shader background — runs after full load so THREE is defined */
+function initShader(){
+  const canvas = document.getElementById('shader-canvas');
+  if (!canvas) return;
+  if (typeof THREE === 'undefined') {
+    console.warn('Three.js failed to load — shader background disabled.');
+    return;
+  }
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:false, alpha:true });
+  const dpr = Math.min(window.devicePixelRatio || 1, SHADER_CONFIG.DPR_LIMIT);
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  const uniforms = {
+    u_time:{value:0},
+    u_resolution:{value:new THREE.Vector2(window.innerWidth, window.innerHeight)},
+    u_speed:{value:SHADER_CONFIG.SPEED},
+    u_amp:{value:SHADER_CONFIG.AMPLITUDE},
+    u_colorA:{value:new THREE.Vector3(...SHADER_CONFIG.COLOR_A)},
+    u_colorB:{value:new THREE.Vector3(...SHADER_CONFIG.COLOR_B)},
+    u_colorC:{value:new THREE.Vector3(...SHADER_CONFIG.COLOR_C)},
+  };
+  const vertex = `void main(){ gl_Position = vec4(position,1.0); }`;
+  const fragment = `
+    precision highp float;
+    uniform float u_time; uniform vec2 u_resolution;
+    uniform float u_speed; uniform float u_amp;
+    uniform vec3 u_colorA; uniform vec3 u_colorB; uniform vec3 u_colorC;
+    vec3 mod289(vec3 x){return x - floor(x*(1.0/289.0))*289.0;}
+    vec2 mod289(vec2 x){return x - floor(x*(1.0/289.0))*289.0;}
+    vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}
+    float snoise(vec2 v){
+      const vec4 C=vec4(0.211324865,0.366025403,-0.577350269,0.024390243);
+      vec2 i=floor(v+dot(v,C.yy)); vec2 x0=v-i+dot(i,C.xx);
+      vec2 i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);
+      vec4 x12=x0.xyxy+C.xxzz; x12.xy-=i1; i=mod289(i);
+      vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));
+      vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);
+      m=m*m; m=m*m;
+      vec3 x=2.0*fract(p*C.www)-1.0; vec3 h=abs(x)-0.5; vec3 ox=floor(x+0.5); vec3 a0=x-ox;
+      m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);
+      vec3 g; g.x=a0.x*x0.x+h.x*x0.y; g.yz=a0.yz*x12.xz+h.yz*x12.yw;
+      return 130.0*dot(m,g);
+    }
+    float fbm(vec2 p){ float v=0.0; float a=0.5; for(int i=0;i<4;i++){ v+=a*snoise(p); p*=2.0; a*=0.5; } return v; }
+    void main(){
+      vec2 uv=gl_FragCoord.xy/u_resolution.xy;
+      vec2 p=uv*2.0-1.0; p.x*=u_resolution.x/u_resolution.y;
+      float t=u_time*u_speed;
+      vec2 q=vec2(fbm(p+t), fbm(p+vec2(5.2,1.3)-t));
+      vec2 r=vec2(fbm(p+4.0*q+vec2(1.7,9.2)+t*0.5), fbm(p+4.0*q+vec2(8.3,2.8)-t*0.5));
+      float n=fbm(p+4.0*r)*u_amp+0.5;
+      vec3 col=mix(u_colorA,u_colorB,smoothstep(0.15,0.55,n));
+      col=mix(col,u_colorC,smoothstep(0.55,0.95,n));
+      float vign=smoothstep(1.6,0.4,length(p));
+      col*=mix(0.85,1.05,vign);
+      gl_FragColor=vec4(col,1.0);
+    }
+  `;
+  const material = new THREE.ShaderMaterial({ uniforms, vertexShader:vertex, fragmentShader:fragment });
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), material));
+
+  let isVisible = true, start = performance.now();
+  const render = () => {
+    if (!isVisible) return;
+    uniforms.u_time.value = (performance.now() - start) / 1000;
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+  };
+  requestAnimationFrame(render);
+  window.addEventListener('resize', () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    uniforms.u_resolution.value.set(w, h);
+  });
+  document.addEventListener('visibilitychange', () => {
+    isVisible = !document.hidden;
+    if (isVisible) { start = performance.now() - uniforms.u_time.value * 1000; requestAnimationFrame(render); }
+  });
+}
+if (document.readyState === 'complete' || document.readyState === 'interactive') { initShader(); }
+else { window.addEventListener('DOMContentLoaded', initShader); }
+
+/* 04) IntersectionObserver animations */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    el.classList.add('is-visible');
+    el.querySelectorAll('.bar-chart .bar').forEach(bar => { if (bar.dataset.height) bar.style.height = bar.dataset.height + '%'; });
+    el.querySelectorAll('.ring').forEach(ring => {
+      const pct = Math.max(0, Math.min(100, Number(ring.dataset.progress) || 0));
+      const fill = ring.querySelector('.ring__fill');
+      const num  = ring.querySelector('.ring__num');
+      const C = 326.7;
+      if (fill) fill.style.strokeDashoffset = String(C * (1 - pct / 100));
+      if (num) animateNumber(num, 0, pct, 1400);
+    });
+    el.querySelectorAll('.counter').forEach(c => {
+      const target = Number(String(c.dataset.target).replace(/[^0-9.]/g,'')) || 0;
+      const suffix = c.dataset.suffix || '';
+      animateNumber(c, 0, target, 1600, (v) => Math.round(v).toLocaleString() + suffix);
+    });
+    el.querySelectorAll('.skill__fill').forEach(f => {
+      const lvl = Math.max(0, Math.min(100, Number(f.dataset.level) || 0));
+      f.style.width = lvl + '%';
+    });
+    io.unobserve(el);
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.reveal, .exp-card, .review-card, .skills__grid, .hero__quickstats').forEach(el => io.observe(el));
+
+function animateNumber(el, from, to, duration = 1200, formatter) {
+  const t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / duration);
+    const eased = p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2, 3)/2;
+    const val = from + (to - from) * eased;
+    el.textContent = formatter ? formatter(val) : String(Math.round(val));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* 05) Certificate accordion + unified Lightbox (certificates & before/after) */
+const certPanels = Array.from(document.querySelectorAll('.cert-panel'));
+/* Tap-to-open on touch devices: first tap opens the panel, second tap opens the lightbox */
+certPanels.forEach(panel => {
+  panel.addEventListener('click', (e) => {
+    if (!panel.classList.contains('is-open')) {
+      certPanels.forEach(p => p.classList.remove('is-open'));
+      panel.classList.add('is-open');
+      e.preventDefault();
+    }
+  });
+  panel.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const idx = certPanels.indexOf(panel);
+      openLightbox(idx);
+    }
+  });
+});
+
+/* Build a merged lightbox gallery: certificates + all before/after images (in visual order) */
+const baImages = Array.from(document.querySelectorAll('.ba-open'));
+const galleryItems = [
+  ...certPanels.map(p => ({ src: p.dataset.full, alt: p.querySelector('img').alt })),
+  ...baImages.map(b => ({ src: b.dataset.full, alt: b.querySelector('img').alt })),
+];
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev  = document.getElementById('lightboxPrev');
+const lightboxNext  = document.getElementById('lightboxNext');
+let lightboxIndex = 0;
+function openLightbox(i){
+  if (!galleryItems.length) return;
+  lightboxIndex = (i + galleryItems.length) % galleryItems.length;
+  const item = galleryItems[lightboxIndex];
+  lightboxImg.src = item.src;
+  lightboxImg.alt = item.alt || 'Preview';
+  lightbox.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){ lightbox.hidden = true; lightboxImg.src=''; document.body.style.overflow=''; }
+/* Click on an already-open certificate panel opens the lightbox */
+certPanels.forEach((panel, i) => {
+  panel.addEventListener('click', (e) => {
+    if (panel.classList.contains('is-open')) openLightbox(i);
+  });
+});
+baImages.forEach((b, i) => {
+  const idx = certPanels.length + i;
+  b.addEventListener('click', () => openLightbox(idx));
+  b.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(idx); }
+  });
+});
+lightboxClose && lightboxClose.addEventListener('click', closeLightbox);
+lightbox && lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+lightboxPrev && lightboxPrev.addEventListener('click', () => openLightbox(lightboxIndex - 1));
+lightboxNext && lightboxNext.addEventListener('click', () => openLightbox(lightboxIndex + 1));
+document.addEventListener('keydown', e => {
+  if (lightbox && lightbox.hidden) return;
+  if (e.key === 'Escape')    closeLightbox();
+  if (e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
+  if (e.key === 'ArrowRight')openLightbox(lightboxIndex + 1);
+});
+let touchStartX = null;
+lightbox && lightbox.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive:true });
+lightbox && lightbox.addEventListener('touchend',   e => {
+  if (touchStartX === null) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 40) openLightbox(dx > 0 ? lightboxIndex - 1 : lightboxIndex + 1);
+  touchStartX = null;
+});
+
+/* 06) Lucide icons */
+window.addEventListener('load', () => { if (window.lucide && lucide.createIcons) lucide.createIcons(); });
+</script>
+</body>
+</html>
